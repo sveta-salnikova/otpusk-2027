@@ -51,7 +51,7 @@
   .stage { position: relative; overflow: visible; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; position: relative; z-index: 1; }
   .robot-follow {
-    position: absolute; z-index: 0; width: 300px; right: 127px; top: -285px;
+    position: absolute; z-index: 0; width: 300px; right: 127px; top: -291px;
     pointer-events: none; transform-origin: 50% 92%; will-change: transform;
   }
   .robot-wrap { position: relative; transform-origin: 50% 96%; animation: hop 14s ease-in-out infinite; }
@@ -67,8 +67,8 @@
   }
   @keyframes hop {
     0%, 70%, 100% { transform: none; }
-    74% { transform: translateX(-5px) rotate(-2deg); }
-    78% { transform: translateX(4px) rotate(1.6deg); }
+    74% { transform: translateX(-5px) rotate(-1deg); }
+    78% { transform: translateX(4px) rotate(0.8deg); }
     82% { transform: none; }
   }
   }
@@ -99,7 +99,7 @@
   .card ul { margin: 0; padding-left: 18px; }
   .note { color: var(--muted); font-size: 13px; margin-top: 4px; }
   footer { margin-top: 14px; color: var(--muted); font-size: 13px; }
-  @media (max-width: 800px) { .grid, .who, .legend { grid-template-columns: 1fr; } .people { flex-direction: column; align-items: flex-start; } .robot-follow { width: 170px; right: max(4px, calc(100% - 100vw + 8px)); top: -163px; } .robot-shadow { width: 110px; height: 14px; right: max(52px, calc(100% - 100vw + 52px)); top: -12px; } .names em { font-size: 9px; } }
+  @media (max-width: 800px) { .grid, .who, .legend { grid-template-columns: 1fr; } .people { flex-direction: column; align-items: flex-start; } .robot-follow { width: 170px; right: max(4px, calc(100% - 100vw + 8px)); top: -167px; } .robot-shadow { width: 110px; height: 14px; right: max(52px, calc(100% - 100vw + 52px)); top: -12px; } .names em { font-size: 9px; } }
 </style>
 </head>
 <body>
@@ -203,9 +203,9 @@ render();
     var r = el.getBoundingClientRect();
     var dx = e.clientX - (r.left + r.width * 0.45);
     var dy = e.clientY - (r.top + r.height * 0.55);
-    tr = Math.max(-5, Math.min(5, dx / 60));
+    tr = Math.max(-1.8, Math.min(1.8, dx / 60));
     tx = Math.max(-9, Math.min(9, dx / 38));
-    ty = Math.max(-6, Math.min(6, dy / 45));
+    ty = Math.max(-6, Math.min(2, dy / 45));
   });
   document.addEventListener("mouseleave", function () { tx = ty = tr = 0; });
   (function tick() {
